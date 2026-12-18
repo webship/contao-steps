@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/contao-steps",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Cucumber step definitions for Contao sites, a pack for webship-js (Playwright and Cucumber): the back end (logging in, the menu and its refusals, the page tree, articles and content elements, news, events, forms, files, users and groups, maintenance) and the front end (navigation, breadcrumb, news and events lists, the form generator, the member login and protected pages, the error pages).",
   "main": "tests/step-definitions/contao-helpers.js",
   "files": [
