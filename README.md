@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/contao-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/contao-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/contao-steps) · [GitHub](https://github.com/webship/contao-steps) · [Issues](https://github.com/webship/contao-steps/issues) · [Changelog](https://github.com/webship/contao-steps/blob/2.0.x/CHANGELOG.md) · [Docs](https://webship.co/docs/webship-js/2.0.x/contao-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Contao sites with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js. The pack covers what every site of the Managed Edition shares, on the long-term support line (5.7) and
@@ -161,6 +165,16 @@ npx cucumber-js tests/features/news.feature                     # one feature
 CUCUMBER_TAGS=@front-end npx cucumber-js                        # one tag
 ```
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/contao-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-contao`](https://webship.co/docs/webship-workspace/1.0.x/plugins/contao) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-contao#install).
+
 ## Steps
 
 Each step's JSDoc in [`tests/step-definitions/`](tests/step-definitions) gives five ways to write it and what it says
@@ -265,6 +279,18 @@ when it fails.
 - A protected page answers HTTP 401 to a visitor, with the page for that error (a login form on the test site); an
   unpublished page answers 404.
 - On 6.0 the breadcrumb of a reader page ends with the item itself, on 5.7 with the reader page.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Contao (the build makes them with its own tools).
+
+| User | Role in Contao | What they can do |
+| --- | --- | --- |
+| `administrator` | Administrator (back end) | Everything |
+| `editor` | back-end group Editors | Articles, news, events, files |
+| `member` | front-end member group Members | Member login, protected pages |
+
+Roles as Contao documents them: https://docs.contao.org/5.x/manual/en/user-management/users/
 
 ## Test users
 
